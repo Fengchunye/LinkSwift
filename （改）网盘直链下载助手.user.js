@@ -447,6 +447,8 @@
 			}
 		},
 		$123pan: {
+			// 匹配 123 云盘的全部官方域名及其任意子域名（分享页会按灰度/设备使用 share、mshare 等不同子域名）
+			hostPattern: /(?:^|\.)(?:123pan\.(?:com|cn)|123(?:684|865|912|952)\.com)$/i,
 			api: {
 				ua: {
 					main: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) 123pan/3.2.3 Chrome/108.0.5359.215 Electron/22.3.27 Safari/537.36 WebView/1.0",
@@ -9314,7 +9316,7 @@ button.downloadSubtitle:disabled {
 			else if (/www.guangyapan.com/.test(location.host)) temp.main = $guangya;
 			else if (/pan.quark.cn/.test(location.host)) temp.main = $quark;
 			else if (/drive.uc.cn/.test(location.host)) temp.main = $uc;
-			else if (/(www|login|yun|user|share).(123(pan|684|865|952|912).com|123pan.cn)$/.test(location.host)) temp.main = $123pan;
+			else if (config.$123pan.hostPattern.test(location.hostname)) temp.main = $123pan;
 
 			// 智能默认设置
 			base.initDefaultConfig();
